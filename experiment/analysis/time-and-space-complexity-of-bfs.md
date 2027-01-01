@@ -4,15 +4,15 @@
 ### Time complexity of BFS
 
    - In computer science, the [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) is the computational complexity that describes the amount of time it takes to run an algorithm.
-   - Since in the worst case breadth-first search has to consider all paths to all possible nodes the time complexity of breadth-first search is O(|E| + |V|) where |V| and |E| is the cardinality of set of vertices and edges respectively.
-   - The complexity is this since every vertex and every edge will be explored in the worst case.
+   - With an adjacency list, every reachable vertex is enqueued and dequeued once, and when a vertex is dequeued its adjacency list is read once. So BFS takes O(|V| + |E|) time, where |V| and |E| are the numbers of vertices and edges.
+   - With an adjacency matrix, finding the neighbours of a vertex means reading a whole row of |V| entries, so BFS takes O(|V|<sup>2</sup>) time.
 
 ### Space complexity of BFS
 
    - [Space complexity](https://courses.cs.northwestern.edu/311/html/space-complexity.html) is a measure of the amount of working storage an algorithm needs. That means how much memory, in the worst case, is needed at any point in the algorithm.
-   - Since all of the nodes of a level must be saved until their child nodes in the next level have been generated, the space complexity is proportional to the number of nodes at the deepest level.
-   - The space complexity can also be expressed as O(|V|) where |V| is the cardinality of the set of vertices.
-   - In the worst case scenario, the graph has a depth of 1 and all vertices must be stored.
+   - BFS needs a visited array of size |V| and a queue. The queue holds the vertices that have been discovered but not yet explored, which is at most all the vertices of about one level (the widest level of the traversal).
+   - So the extra space is O(|V|), where |V| is the number of vertices.
+   - In the worst case, for example a source connected directly to every other vertex, almost all vertices are in the queue at the same time.
 
 
 

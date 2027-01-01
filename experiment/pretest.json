@@ -22,15 +22,15 @@
       "question": "2. Which of the following best describes the main purpose of a standard graph traversal algorithm?",
       "answers": {
         "a": "Visiting all the edges of the graph",
-        "b": "Visiting the vertices of the graph in a systematic manner",
-        "c": "Detecting all the cycles in the graph",
+        "b": "Detecting all the cycles in the graph",
+        "c": "Visiting the vertices of the graph in a systematic manner",
         "d": "Sorting all the vertices of the graph"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. Traversal algorithms may examine edges while visiting vertices, but visiting every edge is not the general purpose of graph traversal.",
-        "b": "Correct. Graph traversal algorithms systematically visit vertices so that operations or computations can be performed on the graph.",
-        "c": "Incorrect. Cycle detection is one possible application of graph traversal, but it is not the general purpose of every traversal.",
+        "b": "Incorrect. Cycle detection is one possible application of graph traversal, but it is not the general purpose of every traversal.",
+        "c": "Correct. Graph traversal algorithms systematically visit vertices so that operations or computations can be performed on the graph.",
         "d": "Incorrect. Graph traversal does not inherently sort vertices."
       },
       "difficulty": "beginner"
@@ -45,8 +45,8 @@
       },
       "correctAnswer": "b",
       "explanations": {
-        "a": "Incorrect. A tree is an undirected connected graph with no cycles. The given graph contains a cycle involving vertices 2, 3, and 5.",
-        "b": "Correct. The edges [2, 5], [3, 5], and the path between 2 and 3 through the edge [2, 3] form a cycle involving vertices 2, 3, and 5.",
+        "a": "Incorrect. A tree is a connected undirected graph with no cycles. The given graph contains the cycle 1 - 2 - 5 - 3 - 1.",
+        "b": "Correct. The edges [1, 2], [2, 5], [5, 3] and [3, 1] form the cycle 1 - 2 - 5 - 3 - 1, so the graph is cyclic.",
         "c": "Incorrect. A graph is disconnected when at least one pair of vertices has no path between them. In this graph, all vertices are connected.",
         "d": "Incorrect. A complete graph requires every pair of distinct vertices to have a direct edge, which is not the case here."
       },
@@ -72,17 +72,17 @@
     {
       "question": "5. In Breadth First Search (BFS), which data structure is primarily used to determine the order in which vertices are processed?",
       "answers": {
-        "a": "Queue",
+        "a": "Binary search tree",
         "b": "Stack",
         "c": "Heap",
-        "d": "Binary search tree"
+        "d": "Queue"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. BFS uses a queue so that vertices discovered earlier are processed before vertices discovered later.",
+        "a": "Incorrect. A binary search tree is not required to maintain the BFS processing order.",
         "b": "Incorrect. A stack follows LIFO order and is associated with the typical implementation of Depth First Search.",
         "c": "Incorrect. A heap is not the data structure that determines the standard processing order in BFS.",
-        "d": "Incorrect. A binary search tree is not required to maintain the BFS processing order."
+        "d": "Correct. BFS uses a queue so that vertices discovered earlier are processed before vertices discovered later."
       },
       "difficulty": "beginner"
     },
@@ -90,15 +90,15 @@
       "question": "6. Starting from a source vertex, BFS visits vertices level by level. If a vertex is discovered for the first time, when is it normally marked as visited?",
       "answers": {
         "a": "Only after the entire graph has been traversed",
-        "b": "When the vertex is first discovered and added to the queue",
-        "c": "Only when the vertex is removed from the queue for the second time",
+        "b": "Only when the vertex is removed from the queue for the second time",
+        "c": "When the vertex is first discovered and added to the queue",
         "d": "Only after all vertices at its level have been processed"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. Delaying the visited marking until the end would not prevent repeated discoveries during traversal.",
-        "b": "Correct. Marking a vertex when it is first discovered and enqueued prevents the same vertex from being added to the queue multiple times.",
-        "c": "Incorrect. A vertex should not need to be removed from the queue multiple times during a standard BFS.",
+        "b": "Incorrect. A vertex should not need to be removed from the queue multiple times during a standard BFS.",
+        "c": "Correct. Marking a vertex when it is first discovered and enqueued prevents the same vertex from being added to the queue multiple times.",
         "d": "Incorrect. Waiting until the entire level is processed can allow the same vertex to be discovered and enqueued more than once."
       },
       "difficulty": "intermediate"
@@ -121,36 +121,36 @@
       "difficulty": "intermediate"
     },
     {
-      "question": "8. Suppose BFS starts from vertex A in an unweighted graph and reaches vertex B for the first time after traversing three edges. What does this first discovery tell us about the shortest distance from A to B?",
+      "question": "8. Starting with an empty queue, the following operations are performed in order: enqueue(5), enqueue(8), dequeue(), enqueue(3), enqueue(9), dequeue(). Which element is at the front of the queue now?",
       "answers": {
-        "a": "The shortest distance is exactly three edges",
-        "b": "The shortest distance must be greater than three edges",
-        "c": "The shortest distance must be less than three edges",
-        "d": "No information about the distance can be obtained from BFS"
+        "a": "3",
+        "b": "8",
+        "c": "9",
+        "d": "5"
       },
       "correctAnswer": "a",
       "explanations": {
-        "a": "Correct. BFS explores an unweighted graph level by level, so the first time a vertex is reached, it is reached using a shortest path from the source.",
-        "b": "Incorrect. BFS does not first discover a vertex through a path longer than an available shorter path.",
-        "c": "Incorrect. If a shorter path existed, BFS would have reached the vertex at an earlier level.",
-        "d": "Incorrect. BFS traversal levels directly provide shortest-path distances from the source in an unweighted graph."
+        "a": "Correct. The queue becomes [5], [5, 8], [8], [8, 3], [8, 3, 9] and finally [3, 9], so 3 is at the front.",
+        "b": "Incorrect. 8 was at the front before the last dequeue(), which removes it.",
+        "c": "Incorrect. 9 was enqueued last, so it is at the rear of the queue, not the front.",
+        "d": "Incorrect. 5 was the first element enqueued, so the first dequeue() removed it."
       },
       "difficulty": "advanced"
     },
     {
-      "question": "9. Consider a connected undirected graph with $|V|$ vertices. If BFS starts from one vertex and reaches every other vertex, how many edges will the BFS traversal tree contain?",
+      "question": "9. What is the maximum number of edges in a simple undirected graph (no self-loops and no repeated edges) with $n$ vertices?",
       "answers": {
-        "a": "$|V|$",
-        "b": "$|V| - 1$",
-        "c": "$|V| + 1$",
-        "d": "$2|V|$"
+        "a": "$n - 1$",
+        "b": "$\\frac{n(n-1)}{2}$",
+        "c": "$n(n-1)$",
+        "d": "$n^2$"
       },
       "correctAnswer": "b",
       "explanations": {
-        "a": "Incorrect. A tree containing all $|V|$ vertices does not have the same number of edges as vertices.",
-        "b": "Correct. Every newly discovered vertex except the starting vertex is reached through one tree edge, resulting in $|V| - 1$ edges.",
-        "c": "Incorrect. A traversal tree does not contain more than the number of edges required to connect all its vertices without cycles.",
-        "d": "Incorrect. A BFS traversal tree requires only one parent edge for each vertex other than the starting vertex."
+        "a": "Incorrect. $n - 1$ is the number of edges in a tree with $n$ vertices, not the maximum for a graph.",
+        "b": "Correct. Each edge joins a different pair of vertices, and there are $\\frac{n(n-1)}{2}$ pairs, so a complete graph has $\\frac{n(n-1)}{2}$ edges.",
+        "c": "Incorrect. $n(n-1)$ is the maximum for a simple directed graph, where the edges (u, v) and (v, u) are different.",
+        "d": "Incorrect. $n^2$ would also count self-loops and count each undirected edge twice."
       },
       "difficulty": "advanced"
     }
