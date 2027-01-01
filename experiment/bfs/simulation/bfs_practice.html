@@ -5,7 +5,7 @@
     <title>BFS</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="docs/static/libs/vis.min.css" rel="stylesheet" type="text/css" />
+    <link href="static/libs/vis.min.css" rel="stylesheet" type="text/css" />
     <link href="css/bfs.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="../../assets/css/common-styles-responsive.css">
   </head>
@@ -14,13 +14,13 @@
     <button class="collapsible"> Instructions </button>
       <div class="content">
         <ul>
-            <li>Click on the graph to enable the border.</li>
-            <li>Click on the node which you want to select as source node of the BFS.</li>
-            <li>Click on the nodes as they would appear on performing BFS on selected source node.</li> 
-            <li>Click on <b>New Graph</b> to start over with a new graph.</li>
-            <li>Click on <b>Reset</b> to start over with the same graph.</li>
-            <li>Zoom or Adjust graph by dragging nodes according to your convenience.</li>           
-        </ul> 
+            <li>Click on the graph to enable it, then click the node you want as the source node.</li>
+            <li>Click the nodes in the order BFS visits them. Any valid BFS order is accepted: the unvisited neighbours of the current node may be visited in any order, but all of them come before the neighbours of the next node in the queue.</li>
+            <li>After each click, the Observations box shows the current node and the queue.</li>
+            <li>Edges are directed: BFS follows an edge only in the direction of its arrow.</li>
+            <li>Click <b>New graph</b> to load a different graph, or <b>Reset</b> to start over with the same graph.</li>
+            <li>Drag nodes to rearrange the graph if they overlap.</li>
+          </ul> 
       </div>
     </div> 
     <center>   
@@ -46,11 +46,11 @@
       <input type="button" value="New graph" class="button-input" id="New_graph">
     </div>
     </center>
-    <script src="docs/static/libs/vis.min.js"></script>
+    <script src="static/libs/vis.min.js"></script>
     <script src="js/Algo.js"></script> 
     <script src="js/data.js"></script> 
     <script src="js/bfs_pra.js"></script> 
     <script src="../../assets/js/instruction-box.js"></script>
     </body>
-  </body>
+  
 </html>

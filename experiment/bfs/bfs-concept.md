@@ -4,8 +4,8 @@
 
 ### Definition
 
-  -  Breadth First Search (BFS) is a technique for traversing a finite graph. BFS visits the neighbour vertices before visiting the child vertices, and a queue is used in the search process. This algorithm is often used to find the shortest path from one vertex to another.
-  -  Here we start traversing from a selected node (source node) and traverse the graph layer/level wise thus exploring the neighbour nodes (nodes which are directly connected to source node). We must move to the next layer/level only after traversing the current layer/level completely.
+  -  Breadth First Search (BFS) is a technique for traversing a finite graph. Starting from a source vertex, BFS visits all vertices one edge away, then all vertices two edges away, and so on. A queue is used to remember the vertices that have been discovered but not yet explored. In an unweighted graph, BFS finds the shortest path (fewest edges) from the source to every reachable vertex.
+  -  Here we start traversing from a selected node (source node) and traverse the graph layer by layer (level by level): first the neighbours of the source (nodes directly connected to it), then their unvisited neighbours, and so on. We move to the next level only after the current level has been traversed completely.
   -  In short:
     1. Move horizontally and visit all the nodes of the current layer/level.
     2. Move to the next layer.
@@ -22,12 +22,12 @@
      - Also, in case of unweighted graphs, any spanning tree is Minimum Spanning Tree and we can use either Depth or Breadth first traversal for finding a spanning tree.
      - In Peer to Peer Networks like BitTorrent, Breadth First Search is used to find all neighbour nodes.
 
-  -  **GPS Navigation systems**
-    Breadth First Search is used to find all neighboring locations.
+  -  **Finding nearby locations**
+    Breadth First Search can find all locations within a given number of steps (road links) of a starting point, for example in maps and navigation systems.
     
   -  **Cycle Detection in Undirected Graph**
-    In undirected graphs, either Breadth First Search or Depth First Search can be used to detect cycle.<br>
-    In directed graph, only depth first search can be used.
+    In an undirected graph, either Breadth First Search or Depth First Search can be used to detect a cycle.<br>
+    In a directed graph, cycles are usually detected with Depth First Search; a BFS-based method (Kahn's topological sort) can also detect them.
     
   -  **Finding all nodes within one connected component**
     We can either use Breadth First or Depth First Traversal to find all nodes reachable from a given node.

@@ -5,6 +5,6 @@ In computer science, graph traversal (also known as graph search) refers to the 
 
 
    - **DFS** - A depth-first search (DFS) is an algorithm for traversing a finite graph. DFS visits the child vertices before visiting the sibling vertices; that is, it traverses the depth of any particular path before exploring its breadth. A stack (often the program's call stack via recursion) is generally used when implementing the algorithm.
-   - **BFS** - A breadth-first search (BFS) is another technique for traversing a finite graph. BFS visits the neighbor vertices before visiting the child vertices, and a queue is used in the search process. This algorithm is often used to find the shortest path from one vertex to another.
+   - **BFS** - A breadth-first search (BFS) is another technique for traversing a finite graph. BFS starts at a source vertex and visits all vertices one edge away, then all vertices two edges away, and so on, level by level. A queue is used in the search process. In an unweighted graph, BFS finds the shortest path (fewest edges) from the source to every reachable vertex.
 
 

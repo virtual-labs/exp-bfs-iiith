@@ -4,7 +4,7 @@
     <title>BFS Demo</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="docs/static/libs/vis.min.css" rel="stylesheet" type="text/css" />
+    <link href="static/libs/vis.min.css" rel="stylesheet" type="text/css" />
     <link href="css/bfs.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="../../assets/css/common-styles-responsive.css">
   </head>
@@ -13,14 +13,13 @@
     <button class="collapsible">Instructions</button>
       <div class="content">
         <ul>
-            <li>Click on the graph to enable the border.</li>
-            <li>Click on the node which you want to select as source node of the BFS demo.</li>
-            <li>You can click on <b>Pause</b> or <b>Play</b> to do so respectively and adjust speed using the slider.</li>
-            <li>Click on <b>Next</b> to move a step forward.</li>
-            <li>Click on <b>New Graph</b> to start over with a new graph.</li>
-            <li>Click on <b>Reset</b> to start over with the same graph.</li>
-            <li>Zoom or Adjust graph by dragging nodes according to your convenience.</li>  
-        </ul>
+            <li>Click on the graph to enable it, then click the node you want as the source node.</li>
+            <li>Click <b>Start</b> to run the BFS demo. <b>Pause</b> and <b>Play</b> stop and resume it, and the slider changes its speed.</li>
+            <li>The Observations box describes each step: the current node (removed from the queue), the neighbours it visits (added to the queue), and when it is explored completely.</li>
+            <li>Edges are directed: BFS follows an edge only in the direction of its arrow.</li>
+            <li>Click <b>New graph</b> to load a different graph, or <b>Reset</b> to start over with the same graph.</li>
+            <li>Drag nodes to rearrange the graph if they overlap.</li>
+          </ul>
       </div>
     </div> 
     <center>   
@@ -29,22 +28,17 @@
     <div id="legend">
       <ul class="legend">
         <table>
-          <tr><td><b>Legend:</b></td></tr>
-          <th> Node</th>
-          <tr><td><span class="blue"></span>&ensp;Source</td></tr>
-          <tr><td><span class="black"></span>&ensp;Explored</td></tr>
-          <tr><td><span class="white"></span>&ensp;Unvisited</td></tr>
-          <tr><td><span class="grey"></span>&ensp;Current</td></tr>
-          <tr><td><span class="green"></span>&ensp;Traversed</td></tr>
-          <th> Edge</th>
-          <tr><td><span class="grey"></span>&ensp;Not added to BFS Path</td></tr>
-          <tr><td><span class="black"></span>&ensp;Added to BFS Path</td></tr>
-        </table>
-      </ul>
-    </div>
-    <div id="legend_edge" >
-      <ul class="legend">
-        <li>&#x200b</li>
+            <tr><td><b>Legend:</b></td></tr>
+            <tr><th>Node</th></tr>
+            <tr><td><span class="blue"></span>&ensp;Source</td></tr>
+            <tr><td><span class="white"></span>&ensp;Unvisited</td></tr>
+            <tr><td><span class="green"></span>&ensp;Visited (in the queue)</td></tr>
+            <tr><td><span class="grey"></span>&ensp;Current</td></tr>
+            <tr><td><span class="black"></span>&ensp;Explored</td></tr>
+            <tr><th>Edge</th></tr>
+            <tr><td><span class="grey_edge"></span>&ensp;Not in the BFS tree</td></tr>
+            <tr><td><span class="black_edge"></span>&ensp;Added to the BFS tree</td></tr>
+          </table>
       </ul>
     </div>
     <div id="comments" class="comment-box">
@@ -64,11 +58,11 @@
       <input type="button" value="Start" class="button-input" id="pause">
       <!-- <input type="button" value="Start" class="button-input" id="start"> -->
     </div>
-    <script src="docs/static/libs/vis.min.js"></script>
+    <script src="static/libs/vis.min.js"></script>
     <script src="js/Algo.js"></script> 
     <script src="js/data.js"></script> 
     <script src="js/bfs_demo.js"></script> 
     <script src="../../assets/js/instruction-box.js"></script>
     </body>
-  </body>
+  
 </html>

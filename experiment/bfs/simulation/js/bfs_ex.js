@@ -26,49 +26,66 @@ function regen(){
     location.reload();
 }
 function reset() {
-for (i = 0; i < bfs_exercise.selected1.length; i++) {
-    resetnode(bfs_exercise.selected1[i]);}
-bfs_exercise.fin = [];
-bfs_exercise.first = 0;
-bfs_exercise.selected_cnt = 0;
-bfs_exercise.selected = [];
-bfs_exercise.selected1 = [];
-bfs_exercise.exercise_check=0;
-bfs_exercise.done = 0;
-bfs_exercise.bfsvis = new Array(1000);
-bfs_exercise.bfsvis.fill(0);
-document.getElementById("ins").innerHTML = "Execution is reset";}
-function submit(){
-    bfs_exercise.done = 1;
-    document.getElementById("ins").innerHTML = "Your sequence : " + bfs_exercise.selected;
-if(bfs_exercise.exercise_check==1||bfs_exercise.selected.length!=correct_seq.length){
-    document.getElementById("ins").innerHTML += "<br>Incorrect!<br>Click <b>Reset</b> to try again";
+  for (var i = 0; i < bfs_exercise.order.length; i++) {
+    resetnode(bfs_exercise.order[i]);
+  }
+  bfs_exercise = new bfs_class();
+  document.getElementById("ins").innerHTML = "Execution is reset. Select a source node for BFS.";
 }
-else{
-    document.getElementById("ins").innerHTML += "<br>Correct!";}
+function nodeLabel(id) {
+  return String(nodes.get(Number(id)).label).trim();
 }
-class bfs_class{
-    constructor(){
-        this.min = 100000;
-        this.min_id;
-        this.result = [];
-        this.fin = [];
-        this.first = 0;
-        this.selected = [];
-        this.done = 0;
-        this.selected1 = [];
-        this.selected_cnt = 0;
-        this.bfsvis = new Array(1000);
-        this.bfsvis.fill(0);
-        this.temp;
-        this.exercise_check=0;
-    };
-};
+function labelList(ids) {
+  return ids.map(nodeLabel).join(", ");
+}
+// Returns the result message for a complete answer.
+function checkSequence(order) {
+  for (var k = 1; k < order.length; k++) {
+    var info = bfsNext(order.slice(0, k));
+    if (info.allowed.indexOf(String(order[k])) == -1) {
+      if (info.allowed.length == 0) {
+        return "Incorrect! Node <b>" + nodeLabel(order[k]) + "</b> (position " + (k + 1) +
+          ") is not reachable from the source node.";
+      }
+      return "Incorrect! Node <b>" + nodeLabel(order[k]) + "</b> (position " + (k + 1) +
+        ") cannot come next. At that point BFS is exploring node <b>" + nodeLabel(info.from) +
+        "</b>, so the next node must be one of its unvisited neighbours.";
+    }
+  }
+  var missing = bfsReachable(order[0]).filter(function (v) {
+    return order.map(String).indexOf(v) == -1;
+  });
+  if (missing.length) {
+    return "Incorrect! The sequence is incomplete: node(s) " + labelList(missing) +
+      " are reachable from the source but are not in your sequence.";
+  }
+  return "Correct! This is a valid BFS order from node <b>" + nodeLabel(order[0]) + "</b>.";
+}
+function submit() {
+  var ins = document.getElementById("ins");
+  if (bfs_exercise.done == 1) {
+    return;
+  }
+  if (bfs_exercise.order.length == 0) {
+    ins.innerHTML = "Select a source node and then the nodes in BFS order before clicking <b>Submit</b>.";
+    return;
+  }
+  bfs_exercise.done = 1;
+  var result = checkSequence(bfs_exercise.order);
+  ins.innerHTML = "Your sequence: " + labelList(bfs_exercise.order) + "<br>" + result +
+    (result.indexOf("Correct!") == 0 ? "" : "<br>Click <b>Reset</b> to try again.");
+}
+class bfs_class {
+  constructor() {
+    this.order = []; // node ids in the order the student clicked them
+    this.done = 0;
+  }
+}
 addedEdges = 0;
 let bfs_exercise = new bfs_class(); 
-var nodes = new vis.DataSet (a[0][0]);
-var edges = new vis.DataSet (a[0][1]);
-graphs[0]();
+var nodes = new vis.DataSet (a[graphIndex][0]);
+var edges = new vis.DataSet (a[graphIndex][1]);
+graphs[graphIndex]();
 var container = document.getElementById('graph');
 var data = {
 nodes: nodes,
@@ -218,50 +235,31 @@ if (nodeID) {
     return clickedNode.label;}
 }
 
-graph.on("click", function(params) {
-    if(bfs_exercise.done==0){
-    if(params['edges']['0']){return;}
-    if(params['nodes']['0']!=null){
-    bfs_exercise.temp = clickednodeid(params['nodes']['0']);
-    if (!params['nodes']['0'] && !params['edges']['0']) { return; }
-    if (addedEdges == a[0][0].length - 1) { return; }
-  
-    if (bfs_exercise.first == 0) {
-        bfs_exercise.selected1[bfs_exercise.selected_cnt]=params['nodes']['0'];    
-        bfs_exercise.selected[bfs_exercise.selected_cnt++]=clickednodeid(params['nodes']['0']);
-        bfs_exercise.bfsvis[params['nodes']['0']]=1;
-        clickednode1(params['nodes']['0']);
-        document.getElementById("ins").innerHTML = 'Node <b>' + bfs_exercise.temp + '</b> is selected as source node.<br>Now perform BFS on node <b>' + bfs_exercise.temp + '</b>'
-        bfs_exercise.result = g.bfs_pra(params['nodes']['0']);
-        correct_seq = g.bfs_ex(params['nodes']['0']);
-        for(i=0;i<correct_seq.length;i++){correct_seq[i]=clickednodeid(correct_seq[i]);}
-        bfs_exercise.first = 1;
-        bfs_exercise.min = 100000;
-        bfs_exercise.result[params['nodes']['0']] = 100000;
-        for (i = 0; i < bfs_exercise.result.length; i++) bfs_exercise.fin[i] = bfs_exercise.result[i];
-    }
-    else{
-    bfs_exercise.temp = params['nodes']['0'];
-    if (bfs_exercise.bfsvis[bfs_exercise.temp] == 0) {
-        bfs_exercise.selected1[bfs_exercise.selected_cnt]=params['nodes']['0'];    
-        bfs_exercise.selected[bfs_exercise.selected_cnt++]=clickednodeid(params['nodes']['0']);
-        bfs_exercise.bfsvis[bfs_exercise.temp] = 1;
-        for (i = 1; i < 20; i++) {
-            if (bfs_exercise.result[i] < bfs_exercise.min) {
-                bfs_exercise.min = bfs_exercise.result[i];
-                bfs_exercise.min_id = i;
-            }
-        }
-    if (bfs_exercise.fin[bfs_exercise.temp] == bfs_exercise.min) {
-        bfs_exercise.result[bfs_exercise.min_id] = 100000;
-        bfs_exercise.min = 100000;
-        clickednode(params['nodes']['0']);}
-    else {
-        bfs_exercise.exercise_check=1;
-        clickednode(params['nodes']['0']);}
-    }     
+graph.on("click", function (params) {
+  var id = params["nodes"]["0"];
+  if (id == null) {
+    return;
   }
-}}
+  var ins = document.getElementById("ins");
+  var st = bfs_exercise;
+  if (st.done == 1) {
+    ins.innerHTML += "<br>Your answer has been checked. Click <b>Reset</b> or <b>New graph</b> to try again.";
+    return;
+  }
+  if (st.order.length == 0) {
+    st.order.push(id);
+    clickednode1(id);
+    ins.innerHTML = "Source node: <b>" + nodeLabel(id) + "</b><br>Click the nodes in BFS order, then click <b>Submit</b>.";
+    return;
+  }
+  if (st.order.indexOf(id) != -1) {
+    ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> is already in your sequence: " + labelList(st.order);
+    return;
+  }
+  st.order.push(id);
+  clickednode(id);
+  ins.innerHTML = "Source node: <b>" + nodeLabel(st.order[0]) + "</b><br>Your sequence: " + labelList(st.order) +
+    "<br>Click the next node, or <b>Submit</b> when your sequence is complete.";
 });
 function handlers()
 { 
