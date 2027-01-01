@@ -38,17 +38,17 @@
     {
       "question": "3. What is the main reason BFS can be used to find shortest paths in an unweighted graph?",
       "answers": {
-        "a": "BFS explores vertices in increasing order of their distance from the source",
+        "a": "BFS visits all vertices at random",
         "b": "BFS always selects the vertex with the smallest label",
         "c": "BFS sorts all graph edges before traversal",
-        "d": "BFS visits all vertices at random"
+        "d": "BFS explores vertices in increasing order of their distance from the source"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. BFS explores the source first, then vertices one edge away, then two edges away, and so on, allowing the first discovery of a vertex to represent its shortest distance from the source.",
+        "a": "Incorrect. BFS follows a systematic level-by-level traversal rather than a random order.",
         "b": "Incorrect. BFS does not determine its traversal order from the numerical or alphabetical labels of vertices.",
         "c": "Incorrect. BFS does not require sorting all graph edges before beginning traversal.",
-        "d": "Incorrect. BFS follows a systematic level-by-level traversal rather than a random order."
+        "d": "Correct. BFS explores the source first, then vertices one edge away, then two edges away, and so on, allowing the first discovery of a vertex to represent its shortest distance from the source."
       },
       "difficulty": "beginner"
     },
@@ -104,19 +104,19 @@
       "difficulty": "advanced"
     },
     {
-      "question": "7. Consider an unweighted graph in which BFS assigns distance $0$ to the source vertex. If vertex $x$ receives distance $4$, what does this distance represent?",
+      "question": "7. BFS is run from the centre of a star graph with $|V|$ vertices: the centre has an edge to every other vertex, and there are no other edges. If a vertex is marked as visited when it is added to the queue, what is the largest number of vertices in the queue at the same time?",
       "answers": {
-        "a": "The number of vertices in the graph",
-        "b": "The number of edges incident on $x$",
-        "c": "The number of BFS levels after $x$ is processed",
-        "d": "The number of edges in a shortest path from the source to $x$"
+        "a": "$1$",
+        "b": "$2$",
+        "c": "$\\lceil |V|/2 \\rceil$",
+        "d": "$|V| - 1$"
       },
       "correctAnswer": "d",
       "explanations": {
-        "a": "Incorrect. A BFS distance is related to a particular source-to-vertex path, not to the total size of the graph.",
-        "b": "Incorrect. The distance of a vertex is not determined by its degree or the number of edges directly connected to it.",
-        "c": "Incorrect. The assigned distance indicates the vertex's level relative to the source rather than the number of levels remaining after processing it.",
-        "d": "Correct. A BFS distance of $4$ means that the shortest path from the source to $x$ contains four edges."
+        "a": "Incorrect. Only the source is in the queue at the start; after it is processed, all of its neighbours are added.",
+        "b": "Incorrect. The centre has $|V| - 1$ neighbours, and all of them are added to the queue while the centre is processed.",
+        "c": "Incorrect. No vertex is removed while the centre's neighbours are being added, so the queue is not limited to half of the vertices.",
+        "d": "Correct. When the centre is removed from the queue, all of its $|V| - 1$ neighbours are added, so the queue holds $|V| - 1$ vertices. This is why BFS can need $O(|V|)$ extra space."
       },
       "difficulty": "advanced"
     },
@@ -138,19 +138,19 @@
       "difficulty": "beginner"
     },
     {
-      "question": "9. Consider an unweighted graph where two different paths from source $s$ to vertex $v$ contain 3 and 5 edges respectively. If BFS reaches $v$ through the path containing 3 edges first, what distance should BFS assign to $v$?",
+      "question": "9. What is the time complexity of BFS when the graph is stored as an adjacency matrix with $|V|$ vertices?",
       "answers": {
-        "a": "3",
-        "b": "5",
-        "c": "8",
-        "d": "The distance cannot be determined"
+        "a": "$O(|V|^2)$",
+        "b": "$O(|V|)$",
+        "c": "$O(|V| + |E|)$",
+        "d": "$O(\\log |V|)$"
       },
       "correctAnswer": "a",
       "explanations": {
-        "a": "Correct. BFS explores an unweighted graph level by level, so the first discovery of $v$ occurs through a shortest path. Therefore, its distance from $s$ is $3$.",
-        "b": "Incorrect. A path containing five edges is longer than the path through which BFS first reaches the vertex.",
-        "c": "Incorrect. The lengths of two alternative paths are not added to determine the shortest-path distance.",
-        "d": "Incorrect. BFS provides the shortest-path distance from the source in an unweighted graph."
+        "a": "Correct. Finding the neighbours of a vertex means reading its whole row of $|V|$ entries, and this is done for each of the $|V|$ vertices, giving $O(|V|^2)$.",
+        "b": "Incorrect. Each vertex is processed once, but reading its row of the matrix takes $O(|V|)$ time, not $O(1)$.",
+        "c": "Incorrect. $O(|V| + |E|)$ is the time with an adjacency list, where only the existing edges are read.",
+        "d": "Incorrect. BFS must at least process every reachable vertex, which takes more than logarithmic time."
       },
       "difficulty": "advanced"
     }

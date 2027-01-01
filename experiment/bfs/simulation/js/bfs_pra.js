@@ -26,41 +26,23 @@ function regen(){
     location.reload();
   }
 function reset() {
-for (i = 0; i < bfs_practice.selected.length; i++) {
-    resetnode(bfs_practice.selected[i]);
+  for (var i = 0; i < bfs_practice.order.length; i++) {
+    resetnode(bfs_practice.order[i]);
+  }
+  bfs_practice = new bfs_class();
+  document.getElementById("ins").innerHTML = "Execution is reset. Select the source node for BFS.";
 }
-bfs_practice.done=0;
-bfs_practice.output = [];
-bfs_practice.fin = [];
-bfs_practice.first = 0;
-bfs_practice.selected_cnt = 0;
-bfs_practice.selected = [];
-bfs_practice.bfsvis = new Array(1000);
-bfs_practice.bfsvis.fill(0);
-document.getElementById("ins").innerHTML = "Execution is reset, select the source node for BFS ";}
-class bfs_class{
-    constructor(){
-        this.src;
-        this.min = 100000;
-        this.min_id;
-        this.result = [];
-        this.fin = [];
-        this.output = [];
-        this.first = 0;
-        this.selected = [];
-        this.selected_cnt = 0;
-        this.finalcheck=0;
-        this.done=0;
-        this.bfsvis = new Array(1000);
-        this.bfsvis.fill(0);
-        this.temp;
-    };
-};
+class bfs_class {
+  constructor() {
+    this.order = []; // node ids in the order the student visited them
+    this.done = 0;
+  }
+}
 addedEdges = 0;
 let bfs_practice = new bfs_class();
-var nodes = new vis.DataSet (a[0][0]);
-var edges = new vis.DataSet (a[0][1]);
-graphs[0]();
+var nodes = new vis.DataSet (a[graphIndex][0]);
+var edges = new vis.DataSet (a[graphIndex][1]);
+graphs[graphIndex]();
 var container = document.getElementById('graph');
 var data = {
 nodes: nodes,
@@ -210,79 +192,64 @@ if (nodeID) {
     return clickedNode.label;}
 }
 
-graph.on("click", function(params) {
-    bfs_practice.temp = clickednodeid(params['nodes']['0']);
-    if (!params['nodes']['0'] && !params['edges']['0']) { return; }
-    if(params['edges']['0']){return;}
-    if (addedEdges == a[0][0].length - 1) { return; }
-  
-    if (bfs_practice.first == 0) {
-    bfs_practice.selected[bfs_practice.selected_cnt]=params['nodes']['0'];
-    bfs_practice.output[bfs_practice.selected_cnt++]=params['nodes']['0']-1;
-    clickednode1(params['nodes']['0']);
-    bfs_practice.src = params['nodes']['0'];
-    document.getElementById("ins").innerHTML = 'Node <b>' + bfs_practice.temp + '</b> is selected as source node.<br>Now perform BFS on node <b>' + bfs_practice.temp + '</b>'
-    bfs_practice.result = g.bfs_pra(params['nodes']['0']);
-    bfs_practice.first = 1;
-    bfs_practice.min = 100000;
-    bfs_practice.result[params['nodes']['0']] = 100000;
-    for(i=1;i<bfs_practice.result.length;i++){
-        if(bfs_practice.result[i]!=100000)
-        bfs_practice.finalcheck=1;
+function nodeLabel(id) {
+  return String(nodes.get(Number(id)).label).trim();
+}
+function labelList(ids) {
+  return ids.length ? ids.map(nodeLabel).join(", ") : "empty";
+}
+function bfsPrompt(info) {
+  return "Current node (removed from the queue): <b>" + nodeLabel(info.from) + "</b>. Queue: " +
+    labelList(info.queue) + "<br>Select an unvisited neighbour of <b>" + nodeLabel(info.from) + "</b>.";
+}
+function bfsDoneText() {
+  return "BFS order: " + labelList(bfs_practice.order);
+}
+graph.on("click", function (params) {
+  var id = params["nodes"]["0"];
+  if (id == null) {
+    return;
+  }
+  var ins = document.getElementById("ins");
+  var st = bfs_practice;
+  if (st.done == 1) {
+    ins.innerHTML = "BFS is already done. " + bfsDoneText() + "<br>Click <b>Reset</b> or <b>New graph</b> to practise again.";
+    return;
+  }
+  if (st.order.length == 0) {
+    st.order.push(id);
+    clickednode1(id);
+    var first = bfsNext(st.order);
+    if (first.allowed.length == 0) {
+      st.done = 1;
+      ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> has no outgoing edges, so BFS is done! " + bfsDoneText();
+      return;
     }
-    if(bfs_practice.finalcheck==0){
-        document.getElementById("ins").innerHTML += "<br>As source node has no children nodes, BFS is done! ";
-        bfs_practice.done=1;
-    }
-    bfs_practice.finalcheck=0;
-    for (i = 0; i < bfs_practice.result.length; i++) bfs_practice.fin[i] = bfs_practice.result[i];
-    } else if (bfs_practice.first == 1) {
-        if(bfs_practice.done==1)
-        {
-            document.getElementById("ins").innerHTML="BFS is done on the selected node.<br>Sequence of nodes visited on performing BFS on node <b>"+bfs_practice.output[0]+"</b> : "+bfs_practice.output+"<br>";
-        }
-        else{
-        bfs_practice.temp = params['nodes']['0'];
-        if(bfs_practice.temp==bfs_practice.src){
-            document.getElementById("ins").innerHTML = "Selected node is the source node from where the BFS was started";
-        }
-        else{
-        if (bfs_practice.bfsvis[bfs_practice.temp] == 0) {
-            bfs_practice.bfsvis[bfs_practice.temp] = 1;
-            for (i = 1; i < 20; i++) {
-                if (bfs_practice.result[i] < bfs_practice.min) {
-                    bfs_practice.min = bfs_practice.result[i];
-                    bfs_practice.min_id = i;
-                }
-            }
-            if (bfs_practice.fin[bfs_practice.temp] == bfs_practice.min) {
-                bfs_practice.selected[bfs_practice.selected_cnt]=params['nodes']['0'];
-                bfs_practice.output[bfs_practice.selected_cnt++]=params['nodes']['0']-1;
-                document.getElementById("ins").innerHTML = "Selected node is the correct node."
-                bfs_practice.result[bfs_practice.min_id] = 100000;
-                for(i=1;i<bfs_practice.result.length;i++){
-                    if(bfs_practice.result[i]!=100000)
-                    {
-                        bfs_practice.finalcheck=1;
-                    }
-                }
-                if(bfs_practice.finalcheck==0){
-                    document.getElementById("ins").innerHTML+="<br>BFS is done!!!<br>Sequence of nodes visited on performing BFS on node <b>"+bfs_practice.output[0]+"</b> : "+bfs_practice.output+"<br>";
-                    bfs_practice.done=1;
-                }
-                bfs_practice.finalcheck=0;
-                bfs_practice.min = 100000;
-                clickednode(params['nodes']['0']);}
-            else {
-                document.getElementById("ins").innerHTML = "Selected node is an incorrect node."
-                bfs_practice.bfsvis[bfs_practice.temp] = 0;
-        }
-    } 
-    else{
-        document.getElementById("ins").innerHTML = "Selected node is already visited."
-    }
-    }
-  }}
+    ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> is selected as the source node.<br>" + bfsPrompt(first);
+    return;
+  }
+  var info = bfsNext(st.order);
+  if (st.order.indexOf(id) != -1) {
+    ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> is already visited.<br>" + bfsPrompt(info);
+    return;
+  }
+  if (info.allowed.indexOf(String(id)) == -1) {
+    ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> is incorrect: it is not an unvisited neighbour of <b>" +
+      nodeLabel(info.from) + "</b>, the node BFS is exploring.<br>" + bfsPrompt(info);
+    return;
+  }
+  st.order.push(id);
+  clickednode(id);
+  var next = bfsNext(st.order);
+  if (next.allowed.length == 0) {
+    st.done = 1;
+    ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> is visited. All nodes reachable from the source are visited, so BFS is done!<br>" + bfsDoneText();
+    return;
+  }
+  var moved = next.from != info.from
+    ? "<b>" + nodeLabel(info.from) + "</b> has no more unvisited neighbours, so the next node is removed from the queue.<br>"
+    : "";
+  ins.innerHTML = "Node <b>" + nodeLabel(id) + "</b> is visited and added to the queue.<br>" + moved + bfsPrompt(next);
 });
 function handlers()
 { 

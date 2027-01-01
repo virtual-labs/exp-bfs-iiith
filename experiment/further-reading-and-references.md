@@ -1,10 +1,10 @@
 ### Explore More About Breadth First Search
 
-You can explore more about Breadth First search Experiment through following resources:
+You can explore more about Breadth First Search through the following resources:
 
 **Interactive Modules**
 
-   - [Vizulization Module](https://www.hackerearth.com/practice/algorithms/graphs/breadth-first-search/visualize/)
+   - [Visualization Module](https://www.hackerearth.com/practice/algorithms/graphs/breadth-first-search/visualize/)
    - [Implementation](https://brilliant.org/practice/breadth-first-search/)
    - [Hands on Practice](https://visualgo.net/en/dfsbfs?slide=1)
 

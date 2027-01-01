@@ -201,7 +201,9 @@ br {
   position: relative;
   margin-top: 0.6vw;
   left: 35%;
-  height: 6vh;
+  /* grow with the message so long feedback never runs over the buttons */
+  height: auto;
+  min-height: 6vh;
 }
 #comments_que {
   position: relative;
@@ -246,4 +248,103 @@ br {
   border: 0.1vw solid black;
   float: left;
   border-radius: 50%;
+}
+
+/* One page font; buttons and inputs use it too */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Legend: node swatches are circles coloured like the nodes in the graph,
+   edge swatches are lines */
+.legend span.blue,
+.legend span.white,
+.legend span.grey,
+.legend span.green,
+.legend span.black {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  box-sizing: border-box;
+  margin-top: 2px !important;
+}
+.legend span.blue {
+  background-color: #2c9ad1;
+  border: 1px solid black;
+}
+.legend span.white {
+  background-color: white;
+  border: 2px solid #98cb3b;
+}
+.legend span.grey {
+  background-color: grey;
+  border: 1px solid #70746f;
+}
+.legend span.green {
+  background-color: #98cb3b;
+  border: 1px solid #5c8a1e;
+}
+.legend span.black {
+  background-color: black;
+  border: 1px solid black;
+}
+.legend span.grey_edge,
+.legend span.black_edge {
+  width: 30px;
+  height: 4px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 0;
+  float: left;
+}
+.legend span.grey_edge {
+  background-color: #808080;
+}
+.legend span.black_edge {
+  background-color: black;
+}
+
+/* No sideways scroll on phones */
+@media (max-width: 768px) {
+  #graph,
+  #legend,
+  .legend,
+  #comments,
+  .instruction-box {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .buttons_practice {
+    flex-wrap: wrap;
+    row-gap: 0.5em;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}
+
+/* Observations box: full width and centred below 768px, growing with its
+   text (the platform makes it 30vw wide, which made long messages very tall) */
+@media (max-width: 768px) {
+  #comments {
+    position: static !important;
+    left: 0 !important;
+    width: 96%;
+    margin: 0.7em auto;
+    height: auto;
+    min-height: 3.2em;
+  }
+  /* the legend sits in the page flow above the box, as on phones */
+  #legend {
+    position: static !important;
+    float: none !important;
+    display: block;
+    margin: 0 auto 1em auto;
+    text-align: center;
+    width: 100%;
+  }
 }

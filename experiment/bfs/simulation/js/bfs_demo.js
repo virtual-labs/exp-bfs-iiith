@@ -45,13 +45,14 @@ class bfs_class {
     this.cnt = 0
     this.befstart = null
     this.ispaused = 0
+    this.finished = 0
   }
 }
 addedEdges = 0
 let bfs_demo = new bfs_class()
-var nodes = new vis.DataSet(a[0][0])
-var edges = new vis.DataSet(a[0][1])
-graphs[0]()
+var nodes = new vis.DataSet(a[graphIndex][0])
+var edges = new vis.DataSet(a[graphIndex][1])
+graphs[graphIndex]()
 var container = document.getElementById('graph')
 var data = {
   nodes: nodes,
@@ -263,11 +264,11 @@ graph.on('click', function (params) {
   if (params['edges']['0']) {
     return
   }
-  if (addedEdges == a[0][0].length - 1) {
+  if (addedEdges == a[graphIndex][0].length - 1) {
     return
   }
   if (bfs_demo.first == 0) {
-    bfs_demo.src = clickednodeid(params['nodes']['0'])
+    bfs_demo.src = String(clickednodeid(params['nodes']['0'])).trim()
     if (bfs_demo.befstart == null) {
       bfs_demo.befstart = params['nodes']['0']
       clickednode1(bfs_demo.befstart)
@@ -277,13 +278,11 @@ graph.on('click', function (params) {
       clickednode1(bfs_demo.befstart)
     }
     document.getElementById('ins').innerHTML =
-      '<b>' +
+      'Node <b>' +
       bfs_demo.src +
-      '</b>' +
-      ' is selected as source node <br>Click on <b>Start</b> to start the BFS Demo with the source node' +
-      '<b>' +
+      '</b> is selected as the source node.<br>Click <b>Start</b> to start the BFS demo from node <b>' +
       bfs_demo.src +
-      '</b>'
+      '</b>.'
     bfs_demo.src1 = params['nodes']['0']
     document.getElementById('pause').value = 'Start'
   }
@@ -327,13 +326,15 @@ function clicking() {
     bfs_demo.start == 1 &&
     bfs_demo.first == 1
   ) {
+    clearInterval(bfs_demo.time)
+    bfs_demo.finished = 1
     document.getElementById('ins').innerHTML =
-      'BFS is done on the node <b>' +
+      'BFS is done on node <b>' +
       bfs_demo.src +
-      '</b> !!!<br>Sequence of nodes visited on performing BFS on node ' +
-      bfs_demo.src +
-      ' : ' +
-      bfs_demo.seq
+      '</b>. All nodes reachable from it have been visited.<br>BFS order: ' +
+      bfs_demo.seq.map(function (x) {
+        return String(x).trim()
+      }).join(', ')
 
     document.getElementById('pause').disabled = true
     document.getElementById('pause').style.backgroundColor = 'grey'
@@ -362,6 +363,8 @@ function reset() {
   bfs_demo.it = 0
   bfs_demo.prev = -1
   bfs_demo.befstart = null
+  bfs_demo.ispaused = 0
+  bfs_demo.finished = 0
   document.getElementById('pause').value = 'Start'
   resetnode(bfs_demo.src1)
   bfs_demo.src1 = 0
@@ -383,7 +386,7 @@ function start() {
         'Select the source node from where you want to start the BFS Demo'
     } else {
       document.getElementById('ins').innerHTML =
-        'BFS Demo started on node ' + '<b>' + bfs_demo.src + '</b>'
+        'BFS demo started on node <b>' + bfs_demo.src + '</b>. It is added to the queue.'
       document.getElementById('pause').value = 'Pause'
 
       bfs_demo.first = 1
@@ -396,12 +399,18 @@ function start() {
       document.getElementById('reset').style.backgroundColor = '#288ec8'
       document.getElementById('reset').style.cursor = 'pointer'
       document.getElementById('pause').style.cursor = 'pointer'
-      bfs_demo.time = setInterval(
-        clicking,
-        3000 - document.getElementById('interval').value
-      )
+      startTimer()
     }
   }
+}
+// Delay between steps: the slider's right end is fastest.
+function stepDelay() {
+  return 3000 - document.getElementById('interval').value
+}
+// Only one timer may run at a time.
+function startTimer() {
+  clearInterval(bfs_demo.time)
+  bfs_demo.time = setInterval(clicking, stepDelay())
 }
 function pause() {
   if (bfs_demo.start == 0) {
@@ -416,26 +425,16 @@ function pause() {
   } else {
     bfs_demo.prev = -1
     bfs_demo.ispaused = 0
-    clearInterval(bfs_demo.time)
-    bfs_demo.time = setInterval(
-      clicking,
-      3000 - document.getElementById('interval').value
-    )
+    startTimer()
     document.getElementById('pause').value = 'Pause'
   }
 }
+// A new speed applies at once while the demo runs; it does not start the
+// demo before Start, resume it while paused, or restart it after the end.
 function change_interval() {
-  if (bfs_demo.time != 0) {
-    clearInterval(bfs_demo.time)
+  if (bfs_demo.start == 1 && bfs_demo.ispaused == 0 && bfs_demo.finished == 0) {
+    startTimer()
   }
-  if (document.getElementById('interval').value != 100) {
-    clearInterval(bfs_demo.time)
-    bfs_demo.time = setInterval(
-      clicking,
-      3000 - document.getElementById('interval').value
-    )
-    document.getElementById('pause').style.backgroundColor = '#288ec8'
-  } else document.getElementById('pause').style.backgroundColor = 'grey'
 }
 function handlers() {
   document.getElementById('interval').oninput = function () {
