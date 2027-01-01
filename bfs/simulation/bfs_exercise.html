@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <title>BFS Exercise</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="static/libs/vis.min.css" rel="stylesheet" type="text/css" />
+    <link href="css/bfs.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../../assets/css/common-styles-responsive.css">
+  </head>
+  <body>
+    <div class="instruction-box">
+    <button class="collapsible"> Instructions </button>
+        <div class="content">
+            <ul>
+                <li>Click on the graph to enable it, then click the node you want as the source node.</li>
+                <li>Click the remaining nodes in BFS order, then click <b>Submit</b>. Any valid BFS order is accepted.</li>
+                <li><b>Submit</b> tells you whether your order is correct or which position is wrong.</li>
+                <li>Edges are directed: BFS follows an edge only in the direction of its arrow.</li>
+                <li>Click <b>New graph</b> to load a different graph, or <b>Reset</b> to start over with the same graph.</li>
+                <li>Drag nodes to rearrange the graph if they overlap.</li>
+              </ul> 
+        </div>
+    </div> 
+    <center>   
+        <div id="graph"></div> 
+    </center>
+    <div id="legend" >
+      <ul class="legend">
+        <table>
+          <tr><td><b>Legend:</b></td></tr>
+          <tr><td><span class="blue"></span>&ensp;Source Node</td></tr>
+          <tr><td><span class="white"></span>&ensp;Unselected Node</td></tr>
+          <tr><td><span class="green"></span>&ensp;Selected Node</td></tr>
+        </table>
+      </ul>
+    </div>
+    <div id="comments" class="comment-box">
+      <b>Observations</b><br>
+      <p id="ins">Select a source node for BFS.</p>
+    </div>
+    <center>
+    <div class="buttons_practice">
+      <input type="button" value="Reset" class="button-input" id="reset" onclick="reset()">
+      <input type="button" value="New graph" class="button-input" id="New_graph" onclick="regen()">
+      <input type="button" value="Submit" class="button-input" id="Submit" onclick="submit()">
+    </div>
+    </center>
+    <script src="static/libs/vis.min.js"></script>
+    <script src="js/Algo.js"></script> 
+    <script src="js/data.js"></script> 
+    <script src="js/bfs_ex.js"></script> 
+    <script src="../../assets/js/instruction-box.js"></script>
+    <script src="../../assets/js/iframeResize.js"></script>
+        
+        </body>
+  
+</html>

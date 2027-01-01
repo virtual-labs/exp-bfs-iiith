@@ -1,0 +1,70 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <title>BFS Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="static/libs/vis.min.css" rel="stylesheet" type="text/css" />
+    <link href="css/bfs.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../../assets/css/common-styles-responsive.css">
+  </head>
+  <body>
+    <div class="instruction-box">
+    <button class="collapsible">Instructions</button>
+      <div class="content">
+        <ul>
+            <li>Click on the graph to enable it, then click the node you want as the source node.</li>
+            <li>Click <b>Start</b> to run the BFS demo. <b>Pause</b> and <b>Play</b> stop and resume it, and the slider changes its speed.</li>
+            <li>The Observations box describes each step: the current node (removed from the queue), the neighbours it visits (added to the queue), and when it is explored completely.</li>
+            <li>Edges are directed: BFS follows an edge only in the direction of its arrow.</li>
+            <li>Click <b>New graph</b> to load a different graph, or <b>Reset</b> to start over with the same graph.</li>
+            <li>Drag nodes to rearrange the graph if they overlap.</li>
+          </ul>
+      </div>
+    </div> 
+    <center>   
+      <div id="graph"></div> 
+    </center>
+    <div id="legend">
+      <ul class="legend">
+        <table>
+            <tr><td><b>Legend:</b></td></tr>
+            <tr><th>Node</th></tr>
+            <tr><td><span class="blue"></span>&ensp;Source</td></tr>
+            <tr><td><span class="white"></span>&ensp;Unvisited</td></tr>
+            <tr><td><span class="green"></span>&ensp;Visited (in the queue)</td></tr>
+            <tr><td><span class="grey"></span>&ensp;Current</td></tr>
+            <tr><td><span class="black"></span>&ensp;Explored</td></tr>
+            <tr><th>Edge</th></tr>
+            <tr><td><span class="grey_edge"></span>&ensp;Not in the BFS tree</td></tr>
+            <tr><td><span class="black_edge"></span>&ensp;Added to the BFS tree</td></tr>
+          </table>
+      </ul>
+    </div>
+    <div id="comments" class="comment-box">
+      <b>Observations</b><br>
+      <p id="ins">Select the source node from where you want to start the BFS Demo</p>
+    </div>
+    <center>
+    <div >
+      <p id="ranger">
+        Min.Speed <input type="range" min="100" max="2500" id="interval" class="slider_input" value="1500" onclick="change_interval();" onchange="change_interval();"> Max.Speed
+      </p>
+    </div>
+    </center>
+    <div class="buttons">
+      <input type="button" value="Reset" class="button-input" id="reset">
+      <input type="button" value="New graph" class="button-input" id="New_graph">
+      <input type="button" value="Start" class="button-input" id="pause">
+      <!-- <input type="button" value="Start" class="button-input" id="start"> -->
+    </div>
+    <script src="static/libs/vis.min.js"></script>
+    <script src="js/Algo.js"></script> 
+    <script src="js/data.js"></script> 
+    <script src="js/bfs_demo.js"></script> 
+    <script src="../../assets/js/instruction-box.js"></script>
+    <script src="../../assets/js/iframeResize.js"></script>
+        
+        </body>
+  
+</html>
